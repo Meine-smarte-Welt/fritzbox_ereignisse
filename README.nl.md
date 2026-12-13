@@ -1,5 +1,12 @@
 [🇩🇪 Deutsch](README.md) · [🇬🇧 English](README.en.md) · 🇳🇱 Nederlands · [🇫🇷 Français](README.fr.md) · [🇪🇸 Español](README.es.md)
 
+[![Abonneren op YouTube](https://img.shields.io/badge/YouTube-Abonneren-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Volgen-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Volgen-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Volgen-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Lezen-3b6642)](https://meinesmartewelt.de)
+[![Steunen](https://img.shields.io/badge/Steunen-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # FRITZ!Box Gebeurtenissen
 
 Home Assistant-integratie die het **gebeurtenislogboek** van de FRITZ!Box ("Systeem → Gebeurtenissen") toont als sensor en dashboardkaart. Nieuwe meldingen kunnen ook naar het Notification Center worden gestuurd. Zusterintegratie van [FRITZ!Box Gesprekken](https://github.com/Meine-smarte-Welt/fritzbox_anrufe).
@@ -10,13 +17,13 @@ Home Assistant-integratie die het **gebeurtenislogboek** van de FRITZ!Box ("Syst
 
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange)
 
-**Versie 1.1.0.** Teststatus: zie [Bekende beperkingen](#bekende-beperkingen). De Nederlandse, Franse en Spaanse teksten zijn automatisch vertaald; correcties zijn welkom. Het Notification Center is **experimenteel** en standaard uit (zie [EXPERIMENTELL.md](EXPERIMENTELL.md), Duits).
+**Versie 1.1.1.** Teststatus: zie [Bekende beperkingen](#bekende-beperkingen). De Nederlandse, Franse en Spaanse teksten zijn automatisch vertaald; correcties zijn welkom. Het Notification Center is **experimenteel**, maar altijd actief en met een badge gemarkeerd (zie [EXPERIMENTELL.md](EXPERIMENTELL.md), Duits).
 
 ## Functies
 
 - Sensor met alle logboekregels, categorieën zoals in de FRITZ!Box (telefonie, internetverbinding, USB-apparaten, WLAN, systeem)
 - Dashboardkaart met tabbladen, zoekfunctie, zoom, `read_only` en instelbare kleuren
-- Meldingen naar het Notification Center (schema 1), per meldingstype schakelbaar (experimenteel, standaard uit)
+- Meldingen naar het Notification Center (schema 1), per meldingstype schakelbaar (experimenteel, maar actief)
 - Versieweergave met melding van nieuwe GitHub-releases (controle elke 12 uur)
 - Vijf talen: Duits, Engels, Nederlands, Frans, Spaans
 
@@ -78,7 +85,7 @@ Deze integratie biedt geen eigen services.
 
 ## Notification Center
 
-> **Experimenteel.** Deze functie is standaard verborgen en uit. Inschakelen: Instellingen → Apparaten & services → FRITZ!Box Ereignisse → Configureren → "Experimentele functies" aanzetten, in de volgende stap het Notification Center inschakelen. In de kaart ook in de kaarteditor "Experimentele functies tonen" aanzetten. Zet vóór het uitschakelen de meldingen in het Notification Center uit; openstaande meldingen worden bij het uitschakelen niet gesloten. Details: [EXPERIMENTELL.md](EXPERIMENTELL.md) (Duits).
+> **Experimenteel.** Deze functie is altijd actief en gemarkeerd met de badge "Experimentell" (groen vinkje: werkt, rood kruisje: probleem). Er is geen hoofdschakelaar en geen kaartoptie `show_experimental` meer; opgeslagen waarden worden genegeerd. Of en wat er wordt verstuurd, stel je in onder Instellingen → Apparaten & services → FRITZ!Box Ereignisse → Configureren (stap "Experimentele functies") of in de kaart (tandwiel → Notification Center); standaard staat het aan. Zet vóór het uitschakelen de meldingen in het Notification Center uit; open meldingen worden niet gesloten. Details: [EXPERIMENTELL.md](EXPERIMENTELL.md) (in het Duits).
 
 Is het Notification Center geïnstalleerd, dan stuurt de integratie meldingen volgens schema 1. Instelbaar onder "Configureren" en in de kaart (tandwiel → Notification Center, alleen beheerders).
 
@@ -97,16 +104,25 @@ De versie staat op drie plaatsen: kaart → tandwiel → "App-versie", bovenaan 
 ## Instellingen
 
 - **Geschiedenisdiepte:** aantal gebeurtenissen (20–500, standaard 100) of aantal dagen (1–90, standaard 30)
-- **Experimentele functies:** hoofdschakelaar (standaard uit); pas daarna verschijnt het Notification Center (hoofdschakelaar en één rij per meldingstype)
+- **Experimentele functies:** Notification Center (hoofdschakelaar en één rij per meldingstype); altijd zichtbaar, met badge. In het tabblad Instellingen van de kaart staan ook feedback, wens, de lijst van experimentele functies en "Meine smarte Welt".
 
 ## Beveiliging
 
 Schrijvende acties van de kaart (Notification Center-schakelaars, "Nu controleren") lopen via een WebSocket-actie die de backend alleen voor beheerders toestaat. Alle teksten in de kaart worden gemaskeerd, kleurwaarden gaan via een toegestane lijst. Diagnose bevat geen inloggegevens en geen meldingsteksten. De FRITZ!Box gebruikt een zelfondertekend certificaat; voor het HTTPS-ophalen van het logboek wordt dat daarom niet gecontroleerd (alleen lokaal netwerk).
 
+## Feedback en privacy
+
+- Feedback gaat naar `https://feedback.meinesmartewelt.de/`. Er wordt **alleen na jouw klik** op "Verzenden" verstuurd.
+- Het groene vinkje stuurt project, versie, functiesleutel en de Home Assistant-versie. Het venster toont vooraf precies deze gegevens.
+- Het rode kruisje, "Feedback geven" en "Wens voorstellen" openen de pagina in een venster. **De pop-up laadt feedback.meinesmartewelt.de pas na een klik.** Daar kun je tekst en afbeeldingen toevoegen.
+- Er worden geen namen, entiteit-ID's, adressen of logboeken automatisch meegestuurd.
+- Of je al feedback over een functie hebt gegeven, onthoudt Home Assistant in je gebruikersgegevens (`frontend/user_data`, sleutel `fritzbox_ereignisse_feedback`), alleen voor de huidige versie.
+- Tickets en hulp: [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
+
 ## Bekende beperkingen
 
 - **Niet getest op een echte FRITZ!Box.** Alleen met gesimuleerde gegevens getest (XML-parser, vorm van het query.lua-antwoord, Notification Center-brug). Er is nog geen terugkoppeling van echte installaties van deze versie. Meld of issue #1 op jouw box is opgelost (FRITZ!OS-versie, attribuut `source` en debuglog; die bevat alleen typen en veldnamen, geen inhoud).
-- Samenwerking met een echt Notification Center is niet gecontroleerd; daarom is de functie experimenteel.
+- Samenwerking met een echt Notification Center is niet gecontroleerd; daarom is de functie experimenteel (altijd actief, met badge).
 - Issue #2 ("Custom element doesn't exist") kon niet worden nagebootst. De kaart wordt nu ook via een terugvaloptie geladen en is beveiligd tegen dubbel laden. Helpt dat niet: voeg de resource `/fritzbox_ereignisse_files/fritzbox-ereignisse-card.js` (type JavaScript-module) handmatig toe en herlaad met Ctrl+F5. Issue #3 (404 bij het laden van de kaart) had waarschijnlijk dezelfde oorzaak: 1.1.0 was eerst alleen een voorlopige versie, waardoor HACS 1.0.0 blijft aanbieden. Dit is niet bevestigd.
 - Bij meerdere FRITZ!Boxen schakelt het tandwiel altijd de eerste vermelding.
 - De kaart is met testgegevens in een headless Chrome doorlopen, maar niet in een echte Home Assistant.
@@ -125,13 +141,13 @@ Elk `.py`-, `.js`- en `.yaml`-bestand heeft op de eerste regel een SHA-256 van h
 | Datei | SHA-256 |
 |---|---|
 | `custom_components/fritzbox_ereignisse/icons.json` | `67da9e1131e789f9c2ad831d81f8a524564790995018e9f99ec7b786ce2248ec` |
-| `custom_components/fritzbox_ereignisse/manifest.json` | `ff522edb759c85195f495cba46f39cef141645568dd7116d250c1a7bff7b4b72` |
-| `custom_components/fritzbox_ereignisse/strings.json` | `58c3dc20fba447321fa7544e555eed8502c7272e43ad8959429722d290c23faf` |
-| `custom_components/fritzbox_ereignisse/translations/de.json` | `58c3dc20fba447321fa7544e555eed8502c7272e43ad8959429722d290c23faf` |
-| `custom_components/fritzbox_ereignisse/translations/en.json` | `22781876e46fd9ed02be9eae843f2ad00953fd99eb988abaf6fe2329049558c0` |
-| `custom_components/fritzbox_ereignisse/translations/es.json` | `bb59e5dbc9805250afd699a11af3858633d2a954898c443c4674304217439db1` |
-| `custom_components/fritzbox_ereignisse/translations/fr.json` | `f3b6598bc1e48cd5dbb07282eb7c8b6dbc09eedfd84bb0be8913a9674a89d88b` |
-| `custom_components/fritzbox_ereignisse/translations/nl.json` | `b542facabf656ecf976ce14c185707deb4afbf2ae9c2f6e11e7c9171373cef09` |
+| `custom_components/fritzbox_ereignisse/manifest.json` | `bd8f4685113f825d7f0a90d8eda3a5e1f7606aeb3d57af367ae7f46bd9b0847d` |
+| `custom_components/fritzbox_ereignisse/strings.json` | `8ba114c8521375312e86d8f04497c288b303ee441bb1031ab32093856c737602` |
+| `custom_components/fritzbox_ereignisse/translations/de.json` | `8ba114c8521375312e86d8f04497c288b303ee441bb1031ab32093856c737602` |
+| `custom_components/fritzbox_ereignisse/translations/en.json` | `2bad26c43155e0ea5f7e41801891efaf46cfc7cacc9b5c621557aee55040d293` |
+| `custom_components/fritzbox_ereignisse/translations/es.json` | `fea129eb98384924ef83a722b3c064e6dad7095b618ff38bac5fbc53f3ae37f3` |
+| `custom_components/fritzbox_ereignisse/translations/fr.json` | `bbfe759afc4f6fa56cf8e0522282893d27aa5002b17ca96ea30f9d83a912ff89` |
+| `custom_components/fritzbox_ereignisse/translations/nl.json` | `c0bf0aaf20116bb0d7986a1c16cc04d15b41e7e667de6605def6aea4681830eb` |
 | `hacs.json` | `2fd69f483cbef3d0ddf94ed48b9e44b61002e02f266481c400c61bd8b1752890` |
 <!--/HASHES-->
 

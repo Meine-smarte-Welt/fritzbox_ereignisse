@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 81b7fc91c543418d2e72bbe0b16db1efec83b867386f85f5958e2a718de5fdb8
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 8c15c8fecf5fc8983d31ba707d08dd3bbddaee07e069d854ccf5de648f45c0bc
 """Brücke zum optionalen Notification Center (Schnittstelle Schema 1).
 
 Identisch in allen Integrationen. Nur aus dem Event-Loop aufrufen.
@@ -24,12 +24,12 @@ SEVERITIES = ("critical", "warning", "info", "ok")
 LANGUAGES = ("de", "en", "nl", "fr", "es")
 OPT_ENABLED = "nc_enabled"
 OPT_TYPES = "nc_types"
-# Regeln 07: Die Anbindung gilt bis zur Prüfung gegen ein echtes Notification
-# Center als experimentell. Standard aus; die Brücke sendet nur, wenn
-# ``experimental_enabled`` UND ``nc_enabled`` an sind. Nach Thorstens
-# Bestätigung: ``OPT_ENABLED_DEFAULT = True`` und die zweite Bedingung entfällt.
-OPT_EXPERIMENTAL = "experimental_enabled"
-OPT_ENABLED_DEFAULT = False
+# Regelwerk 12, Teil 0.5: Die Anbindung gilt bis zur Prüfung gegen ein echtes
+# Notification Center als experimentell, ist aber immer aktiv und nur
+# gekennzeichnet. Es gibt keinen Hauptschalter mehr; ``nc_enabled`` ist die
+# normale Einstellung der Funktion (Standard an, seit 1.1.1). Die alte Option
+# ``experimental_enabled`` wird ignoriert.
+OPT_ENABLED_DEFAULT = True
 
 StateProvider = Callable[[], dict[str, list[dict[str, Any]]]]
 
@@ -67,8 +67,8 @@ class NotificationBridge:
     # --- Zustand -----------------------------------------------------
     @property
     def experimental_enabled(self) -> bool:
-        """Hauptschalter für experimentelle Funktionen (Regeln 07, Standard aus)."""
-        return bool(self.entry.options.get(OPT_EXPERIMENTAL, False))
+        """Seit 1.1.1 immer wahr: Experimentelles ist aktiv und nur gekennzeichnet."""
+        return True
 
     @property
     def master_enabled(self) -> bool:
@@ -134,8 +134,6 @@ class NotificationBridge:
     # --- Senden ------------------------------------------------------
     @callback
     def async_register(self) -> None:
-        if not self.experimental_enabled:
-            return  # Regeln 07: experimentell aus = Backend still
         self.hass.bus.async_fire(
             EVENT_REGISTER,
             {
@@ -195,8 +193,6 @@ class NotificationBridge:
     @callback
     def async_sync(self) -> None:
         """Ausgangszustand melden und das NC abgleichen lassen."""
-        if not self.experimental_enabled:
-            return  # Regeln 07: experimentell aus = Backend still
         active = self._provider() if self._provider else {}
         for type_, item in self._catalog.items():
             if not item.get("resolvable", True):

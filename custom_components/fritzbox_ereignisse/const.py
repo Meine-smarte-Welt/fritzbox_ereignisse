@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 78e8ee5040aa853f723ee03e375d6d3a53224c53534b980b958d71dc7075aaa0
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): cd4a4c59a1129627ce0aed392e0bfac2afd99399d00bba6c7a67f186a36d198c
 """Constants for the FRITZ!Box Ereignisse integration."""
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ MANUFACTURER: Final = "FRITZ!"
 
 # Version der Integration. MUSS mit manifest.json und CARD_VERSION in
 # www/fritzbox-ereignisse-card.js übereinstimmen (Prüfung vor jedem Release).
-VERSION: Final = "1.1.0"
+VERSION: Final = "1.1.1"
 GITHUB_REPO: Final = "Meine-smarte-Welt/fritzbox_ereignisse"
 GITHUB_RELEASES_URL: Final = f"https://github.com/{GITHUB_REPO}/releases"
 
@@ -20,12 +20,14 @@ PLATFORMS: Final = [Platform.SENSOR]
 
 # --- Experimentelle Funktionen (Regeln 07) -----------------------------------
 #
-# Ungeprüfte Funktionen sind standardmäßig ausgeblendet und im Backend still.
-# Hauptschalter: Option ``experimental_enabled`` (Standard aus) und in der Karte
-# ``show_experimental`` (Standard aus). Jede experimentelle Funktion hat danach
-# einen eigenen Schalter (Standard aus). Die Registry steht schlüsselgleich in
-# der Karte (``EXPERIMENTAL``). Liste und Prüfschritte: EXPERIMENTELL.md.
-CONF_EXPERIMENTAL_ENABLED: Final = "experimental_enabled"
+# Ungeprüfte Funktionen sind seit 1.1.1 immer aktiv und nur gekennzeichnet
+# (Badge „Experimentell“ in der Karte, Regelwerk 12, Teil 0.5). Es gibt keine
+# Schalter mehr; gespeicherte Werte früherer Versionen werden ignoriert.
+# Die Registry steht schlüsselgleich in der Karte (``EXPERIMENTAL``) und in
+# EXPERIMENTELL.md.
+LEGACY_EXPERIMENTAL_KEYS: Final = ("experimental_enabled",)
+YOUTUBE_URL: Final = "https://www.youtube.com/@meinesmartewelt?sub_confirmation=1"
+LINKTREE_URL: Final = "https://meinesmartewelt.de/linktree"
 EXPERIMENTAL_FEATURES: Final[tuple[dict[str, Any], ...]] = (
     {
         "key": "notification_center",

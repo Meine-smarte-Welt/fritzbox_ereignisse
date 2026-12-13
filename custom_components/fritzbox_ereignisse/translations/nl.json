@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "FRITZ!Box Ereignisse instellen",
-        "description": "Inloggegevens van het FRITZ!Box-gebruikersaccount dat is vrijgegeven voor TR-064-toegang (recht \"FRITZ!Box-instellingen\").",
+        "description": "Inloggegevens van het FRITZ!Box-gebruikersaccount dat is vrijgegeven voor TR-064-toegang (recht \"FRITZ!Box-instellingen\").\n\nBevalt de integratie? Abonneer je op het kanaal: {abo_url} · Steunen: {linktree_url}",
         "data": {
           "host": "Host/IP",
           "port": "Poort",
@@ -35,30 +35,28 @@
     "step": {
       "init": {
         "title": "FRITZ!Box Ereignisse configureren",
-        "description": "Geïnstalleerde versie: {version}\n\n{update_info}",
+        "description": "Geïnstalleerde versie: {version}\n\n{update_info}\n\nBevalt de integratie? Abonneer je op het kanaal: {abo_url} · Steunen: {linktree_url}",
         "data": {
           "event_limit_type": "Modus",
           "max_events": "Aantal opgeslagen gebeurtenissen",
-          "max_event_days": "Aantal dagen aan opgeslagen gebeurtenissen",
-          "experimental_enabled": "Experimentele functies tonen"
+          "max_event_days": "Aantal dagen aan opgeslagen gebeurtenissen"
         },
         "data_description": {
           "event_limit_type": "Bepaalt of de historiediepte wordt beperkt op aantal of op leeftijd (dagen).",
           "max_events": "Alleen actief in de modus \"Aantal gebeurtenissen\".",
-          "max_event_days": "Alleen actief in de modus \"Aantal dagen\".",
-          "experimental_enabled": "Schakelt ongetest functies vrij (momenteel: Notification Center). Uitgeschakeld blijven ze verborgen en sturen niets. Na het opslaan verschijnt een extra stap met hun instellingen."
+          "max_event_days": "Alleen actief in de modus \"Aantal dagen\"."
         }
       },
       "experimental": {
         "title": "Experimentele functies",
-        "description": "Deze functies zijn ongetest. Elke functie heeft een eigen schakelaar, die standaard uit staat.",
+        "description": "Deze functies zijn niet getest, maar altijd actief en gemarkeerd met “Experimenteel”.",
         "data": {
           "nc_enabled": "Meldingen naar het Notification Center sturen",
           "nc_types": "Verzonden meldingstypen"
         },
         "data_description": {
-          "nc_enabled": "Hoofdschakelaar. Zonder geïnstalleerd Notification Center gebeurt er niets.",
-          "nc_types": "Alleen actief als de hoofdschakelaar aan staat. Telefonie en WLAN staan standaard uit, omdat daar veel meldingen ontstaan."
+          "nc_enabled": "Schakelt het verzenden naar het Notification Center in of uit. Is het niet geïnstalleerd, dan gebeurt er niets.",
+          "nc_types": "Telefonie en wifi staan standaard uit, omdat daar veel meldingen ontstaan."
         }
       }
     }

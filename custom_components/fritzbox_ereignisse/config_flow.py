@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 3f292c7b0e9ee82b8b7792ae801be9efd4a1bf007b08b05afb31e0b464b601d3
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 4642d8c528e62153b19e968675c93def24e3af374e474e10a0b0713e47ef9a10
 """Config flow for fritzbox_ereignisse."""
 
 from __future__ import annotations
@@ -40,13 +40,14 @@ from .const import (
     MAX_EVENT_DAYS,
     MIN_EVENT_DAYS,
     SERIAL_NUMBER,
+    LINKTREE_URL,
     VERSION,
+    YOUTUBE_URL,
 )
 from .nc_catalog import NC_CATALOG
 from .notification_bridge import (
     OPT_ENABLED,
     OPT_ENABLED_DEFAULT,
-    OPT_EXPERIMENTAL,
     OPT_TYPES,
     SEVERITIES,
 )
@@ -62,6 +63,10 @@ DATA_SCHEMA_USER = vol.Schema(
         vol.Required(CONF_PASSWORD): str,
     }
 )
+
+
+# Hinweis mit Abo-Link und Linktree (Regelwerk 12, 0.13); URLs nicht in den Übersetzungen.
+_HINT = {"abo_url": YOUTUBE_URL, "linktree_url": LINKTREE_URL}
 
 
 class ConnectResult(StrEnum):
@@ -214,7 +219,12 @@ class FritzBoxEreignisseConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Handle a flow initialized by the user."""
         if user_input is None:
-            return self.async_show_form(step_id="user", data_schema=DATA_SCHEMA_USER, errors={})
+            return self.async_show_form(
+                step_id="user",
+                data_schema=DATA_SCHEMA_USER,
+                errors={},
+                description_placeholders=_HINT,
+            )
 
         self._host = user_input[CONF_HOST]
         self._port = user_input[CONF_PORT]
@@ -251,8 +261,6 @@ class FritzBoxEreignisseConfigFlow(ConfigFlow, domain=DOMAIN):
                 CONF_EVENT_LIMIT_TYPE: DEFAULT_EVENT_LIMIT_TYPE,
                 CONF_MAX_EVENTS: DEFAULT_MAX_EVENTS,
                 CONF_MAX_EVENT_DAYS: DEFAULT_MAX_EVENT_DAYS,
-                # Regeln 07: Experimentelles ist standardmäßig aus.
-                OPT_EXPERIMENTAL: False,
                 OPT_ENABLED: OPT_ENABLED_DEFAULT,
                 OPT_TYPES: {
                     item["type"]: bool(item.get("enabled_default", True)) for item in NC_CATALOG
@@ -322,35 +330,23 @@ class FritzBoxEreignisseConfigFlow(ConfigFlow, domain=DOMAIN):
 class FritzBoxEreignisseOptionsFlowHandler(OptionsFlowWithReload):
     """Handle a fritzbox_ereignisse options flow.
 
-    Schritt 1 (``init``): Verlaufstiefe und Hauptschalter für experimentelle
-    Funktionen (Regeln 07, Standard aus). Schritt 2 (``experimental``) gibt es
-    nur bei eingeschaltetem Hauptschalter und enthält die Felder der
-    experimentellen Funktionen (derzeit: Notification Center).
+    Schritt 1 (``init``): Verlaufstiefe. Schritt 2 (``experimental``): die
+    Felder der experimentellen Funktionen (derzeit: Notification Center). Es
+    gibt keinen Hauptschalter mehr (Regelwerk 12, Teil 0.5).
     """
 
     def __init__(self) -> None:
         """Init."""
         self._base: dict[str, Any] = {}
 
-    def _stored_nc_options(self) -> dict[str, Any]:
-        """Gespeicherte Notification-Center-Optionen unverändert weitergeben."""
-        options = self.config_entry.options
-        return {key: options[key] for key in (OPT_ENABLED, OPT_TYPES) if key in options}
-
     @override
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Verlaufstiefe und Hauptschalter für experimentelle Funktionen."""
+        """Verlaufstiefe, danach die Felder der experimentellen Funktionen."""
         if user_input is not None:
-            self._base = {
-                **_parse_event_limit_input(user_input),
-                OPT_EXPERIMENTAL: bool(user_input.get(OPT_EXPERIMENTAL, False)),
-            }
-            if self._base[OPT_EXPERIMENTAL]:
-                return await self.async_step_experimental()
-            # Experimente aus: Einstellungen bleiben gespeichert, wirken aber nicht.
-            return self.async_create_entry(data={**self._base, **self._stored_nc_options()})
+            self._base = _parse_event_limit_input(user_input)
+            return await self.async_step_experimental()
 
         runtime = getattr(self.config_entry, "runtime_data", None)
         update_info = (
@@ -360,22 +356,18 @@ class FritzBoxEreignisseOptionsFlowHandler(OptionsFlowWithReload):
         )
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema(
-                {
-                    **_event_limit_schema_dict(self.config_entry.options),
-                    vol.Optional(
-                        OPT_EXPERIMENTAL,
-                        default=bool(self.config_entry.options.get(OPT_EXPERIMENTAL, False)),
-                    ): selector.BooleanSelector(),
-                }
-            ),
-            description_placeholders={"version": VERSION, "update_info": update_info},
+            data_schema=vol.Schema(_event_limit_schema_dict(self.config_entry.options)),
+            description_placeholders={
+                "version": VERSION,
+                "update_info": update_info,
+                **_HINT,
+            },
         )
 
     async def async_step_experimental(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Felder der experimentellen Funktionen (nur bei eingeschaltetem Hauptschalter)."""
+        """Felder der experimentellen Funktionen."""
         if user_input is not None:
             return self.async_create_entry(data={**self._base, **_parse_nc_input(user_input)})
 

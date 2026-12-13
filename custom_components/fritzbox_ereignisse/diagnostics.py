@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 0ada18c583a83e65bad330cc27d51a72c2bab700ebe90a9a5d0aee696d890b3e
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): be56758eb13891ff9864a39bf5b113da676f93008b0c2e844dcfb5ee0e102b70
 """Anonymisierter Diagnose-Download (Design-Master, Abschnitt 13)."""
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ async def async_get_config_entry_diagnostics(
                 if key not in ("nc_enabled", "nc_types")
             },
         },
-        "experimental_enabled": snapshot["experimental"],
+        "experimental_always_on": True,
         "version": VERSION,
         "update": runtime.update_checker.as_dict(),
         "events": {

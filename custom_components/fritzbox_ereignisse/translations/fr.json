@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Configurer FRITZ!Box Ereignisse",
-        "description": "Identifiants du compte utilisateur FRITZ!Box autorisé pour l'accès TR-064 (droit « Paramètres de la FRITZ!Box »).",
+        "description": "Identifiants du compte utilisateur FRITZ!Box autorisé pour l'accès TR-064 (droit « Paramètres de la FRITZ!Box »).\n\nVous aimez l’intégration ? Abonnez-vous à la chaîne : {abo_url} · Soutenir : {linktree_url}",
         "data": {
           "host": "Hôte/IP",
           "port": "Port",
@@ -35,30 +35,28 @@
     "step": {
       "init": {
         "title": "Configurer FRITZ!Box Ereignisse",
-        "description": "Version installée : {version}\n\n{update_info}",
+        "description": "Version installée : {version}\n\n{update_info}\n\nVous aimez l’intégration ? Abonnez-vous à la chaîne : {abo_url} · Soutenir : {linktree_url}",
         "data": {
           "event_limit_type": "Mode",
           "max_events": "Nombre d'événements conservés",
-          "max_event_days": "Nombre de jours d'événements conservés",
-          "experimental_enabled": "Afficher les fonctions expérimentales"
+          "max_event_days": "Nombre de jours d'événements conservés"
         },
         "data_description": {
           "event_limit_type": "Définit si la profondeur de l'historique est limitée par nombre ou par ancienneté (jours).",
           "max_events": "Uniquement actif en mode « Nombre d'événements ».",
-          "max_event_days": "Uniquement actif en mode « Nombre de jours ».",
-          "experimental_enabled": "Active les fonctions non testées (actuellement : Notification Center). Désactivées, elles restent masquées et n'envoient rien. Après l'enregistrement, une étape supplémentaire avec leurs réglages apparaît."
+          "max_event_days": "Uniquement actif en mode « Nombre de jours »."
         }
       },
       "experimental": {
         "title": "Fonctions expérimentales",
-        "description": "Ces fonctions ne sont pas testées. Chacune a son propre interrupteur, désactivé par défaut.",
+        "description": "Ces fonctions ne sont pas testées, mais toujours actives et marquées « Expérimental ».",
         "data": {
           "nc_enabled": "Envoyer les notifications au Notification Center",
           "nc_types": "Types de notifications envoyés"
         },
         "data_description": {
-          "nc_enabled": "Interrupteur principal. Sans Notification Center installé, il ne se passe rien.",
-          "nc_types": "Uniquement actif si l'interrupteur principal est activé. Téléphonie et Wi-Fi sont désactivés par défaut, car ils génèrent beaucoup d'entrées."
+          "nc_enabled": "Active ou désactive l’envoi au Notification Center. S’il n’est pas installé, il ne se passe rien.",
+          "nc_types": "Téléphonie et Wi-Fi sont désactivés par défaut, car ils génèrent beaucoup d’entrées."
         }
       }
     }

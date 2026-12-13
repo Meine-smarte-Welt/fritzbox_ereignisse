@@ -1,5 +1,12 @@
 [🇩🇪 Deutsch](README.md) · [🇬🇧 English](README.en.md) · [🇳🇱 Nederlands](README.nl.md) · 🇫🇷 Français · [🇪🇸 Español](README.es.md)
 
+[![S’abonner sur YouTube](https://img.shields.io/badge/YouTube-S’abonner-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Suivre-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Suivre-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Suivre-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Lire-3b6642)](https://meinesmartewelt.de)
+[![Soutenir](https://img.shields.io/badge/Soutenir-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 # FRITZ!Box Événements
 
 Intégration Home Assistant qui affiche le **journal des événements** de la FRITZ!Box (« Système → Événements ») sous forme de capteur et de carte de tableau de bord. Les nouvelles entrées peuvent aussi être envoyées au Notification Center. Intégration sœur de [FRITZ!Box Appels](https://github.com/Meine-smarte-Welt/fritzbox_anrufe).
@@ -10,7 +17,7 @@ Intégration Home Assistant qui affiche le **journal des événements** de la FR
 
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange)
 
-**Version 1.1.0.** État des tests : voir [Limites connues](#limites-connues). Les textes néerlandais, français et espagnols sont traduits automatiquement ; les corrections sont bienvenues. Le Notification Center est **expérimental** et désactivé par défaut (voir [EXPERIMENTELL.md](EXPERIMENTELL.md), en allemand).
+**Version 1.1.1.** État des tests : voir [Limites connues](#limites-connues). Les textes néerlandais, français et espagnols sont traduits automatiquement ; les corrections sont bienvenues. Le Notification Center est **expérimental**, mais toujours actif et marqué du badge « Expérimental » (voir [EXPERIMENTELL.md](EXPERIMENTELL.md), en allemand).
 
 ## Fonctions
 
@@ -78,7 +85,7 @@ Cette intégration ne fournit pas de services propres.
 
 ## Notification Center
 
-> **Expérimental.** Cette fonction est masquée et désactivée par défaut. Activation : Paramètres → Appareils et services → FRITZ!Box Ereignisse → Configurer → activer « Fonctions expérimentales », puis activer le Notification Center à l'étape suivante. Dans la carte, activer aussi « Afficher les fonctions expérimentales » dans l'éditeur de carte. Avant de désactiver, coupe les messages dans le Notification Center ; les messages ouverts ne sont pas fermés à la désactivation. Détails : [EXPERIMENTELL.md](EXPERIMENTELL.md) (en allemand).
+> **Expérimental.** Cette fonction est toujours active et marquée du badge « Expérimental » (coche verte : fonctionne, croix rouge : problème). Il n’y a plus d’interrupteur général ni d’option de carte `show_experimental` ; les anciennes valeurs enregistrées sont ignorées. Ce qui est envoyé se règle sous Paramètres → Appareils et services → FRITZ!Box Ereignisse → Configurer (étape « Fonctions expérimentales ») ou dans la carte (roue dentée → Notification Center) ; activé par défaut. Avant de désactiver, coupe les messages dans le Notification Center ; les messages ouverts ne sont pas fermés. Détails : [EXPERIMENTELL.md](EXPERIMENTELL.md) (en allemand).
 
 Si le Notification Center est installé, l'intégration envoie des messages selon le schéma 1. Réglage sous « Configurer » et dans la carte (roue dentée → Notification Center, administrateurs uniquement).
 
@@ -97,11 +104,20 @@ La version apparaît à trois endroits : carte → roue dentée → « Version d
 ## Paramètres
 
 - **Profondeur de l'historique :** nombre d'événements (20–500, 100 par défaut) ou nombre de jours (1–90, 30 par défaut)
-- **Fonctions expérimentales :** interrupteur général (désactivé par défaut) ; ensuite seulement le Notification Center apparaît (interrupteur général et une ligne par type de message)
+- **Fonctions expérimentales :** Notification Center (interrupteur général et une ligne par type de message) ; toujours visibles, avec badge. L’onglet Réglages de la carte contient aussi retour, souhait, la liste des fonctions expérimentales et « Meine smarte Welt ».
 
 ## Sécurité
 
 Les actions d'écriture de la carte (interrupteurs du Notification Center, « Vérifier maintenant ») passent par une action WebSocket que le backend n'autorise qu'aux administrateurs. Tous les textes de la carte sont échappés, les valeurs de couleur passent par une liste autorisée. Le diagnostic ne contient ni identifiants ni textes de messages. La FRITZ!Box utilise un certificat auto-signé ; il n'est donc pas vérifié pour le téléchargement HTTPS du journal (réseau local uniquement).
+
+## Retour et confidentialité
+
+- Les retours vont vers `https://feedback.meinesmartewelt.de/`. Rien n’est envoyé **qu’après ton clic** sur « Envoyer ».
+- La coche verte envoie le projet, la version, la clé de la fonction et la version de Home Assistant. La fenêtre affiche d’abord exactement ces données.
+- La croix rouge, « Donner un retour » et « Proposer un souhait » ouvrent la page dans une fenêtre. **La fenêtre ne charge feedback.meinesmartewelt.de qu’après un clic.** Tu peux y ajouter du texte et des images.
+- Aucun nom, ID d’entité, adresse ni journal n’est envoyé automatiquement.
+- Home Assistant retient dans tes données utilisateur (`frontend/user_data`, clé `fritzbox_ereignisse_feedback`) si tu as déjà donné un retour sur une fonction, pour la version actuelle seulement.
+- Tickets et aide : [meinesmartewelt.de/meine-tickets](https://meinesmartewelt.de/meine-tickets).
 
 ## Limites connues
 
@@ -125,13 +141,13 @@ Chaque fichier `.py`, `.js` et `.yaml` porte sur sa première ligne un SHA-256 d
 | Datei | SHA-256 |
 |---|---|
 | `custom_components/fritzbox_ereignisse/icons.json` | `67da9e1131e789f9c2ad831d81f8a524564790995018e9f99ec7b786ce2248ec` |
-| `custom_components/fritzbox_ereignisse/manifest.json` | `ff522edb759c85195f495cba46f39cef141645568dd7116d250c1a7bff7b4b72` |
-| `custom_components/fritzbox_ereignisse/strings.json` | `58c3dc20fba447321fa7544e555eed8502c7272e43ad8959429722d290c23faf` |
-| `custom_components/fritzbox_ereignisse/translations/de.json` | `58c3dc20fba447321fa7544e555eed8502c7272e43ad8959429722d290c23faf` |
-| `custom_components/fritzbox_ereignisse/translations/en.json` | `22781876e46fd9ed02be9eae843f2ad00953fd99eb988abaf6fe2329049558c0` |
-| `custom_components/fritzbox_ereignisse/translations/es.json` | `bb59e5dbc9805250afd699a11af3858633d2a954898c443c4674304217439db1` |
-| `custom_components/fritzbox_ereignisse/translations/fr.json` | `f3b6598bc1e48cd5dbb07282eb7c8b6dbc09eedfd84bb0be8913a9674a89d88b` |
-| `custom_components/fritzbox_ereignisse/translations/nl.json` | `b542facabf656ecf976ce14c185707deb4afbf2ae9c2f6e11e7c9171373cef09` |
+| `custom_components/fritzbox_ereignisse/manifest.json` | `bd8f4685113f825d7f0a90d8eda3a5e1f7606aeb3d57af367ae7f46bd9b0847d` |
+| `custom_components/fritzbox_ereignisse/strings.json` | `8ba114c8521375312e86d8f04497c288b303ee441bb1031ab32093856c737602` |
+| `custom_components/fritzbox_ereignisse/translations/de.json` | `8ba114c8521375312e86d8f04497c288b303ee441bb1031ab32093856c737602` |
+| `custom_components/fritzbox_ereignisse/translations/en.json` | `2bad26c43155e0ea5f7e41801891efaf46cfc7cacc9b5c621557aee55040d293` |
+| `custom_components/fritzbox_ereignisse/translations/es.json` | `fea129eb98384924ef83a722b3c064e6dad7095b618ff38bac5fbc53f3ae37f3` |
+| `custom_components/fritzbox_ereignisse/translations/fr.json` | `bbfe759afc4f6fa56cf8e0522282893d27aa5002b17ca96ea30f9d83a912ff89` |
+| `custom_components/fritzbox_ereignisse/translations/nl.json` | `c0bf0aaf20116bb0d7986a1c16cc04d15b41e7e667de6605def6aea4681830eb` |
 | `hacs.json` | `2fd69f483cbef3d0ddf94ed48b9e44b61002e02f266481c400c61bd8b1752890` |
 <!--/HASHES-->
 
